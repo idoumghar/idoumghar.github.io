@@ -8,10 +8,16 @@
     background: radial-gradient(ellipse 85% 65% at 38% 38%,#f3faff 0%,#dceefa 46%,#b5d8f3 86%,#a1c9eb 100%);
   }
 
-  /* L’image entière et son masque partagent le même centrage dans l’ovale. */
+  /* Garder le bas du portrait sur le bord de l’ovale et environ 8 % d’air au-dessus de la tête. */
   #home .lr-image img {
-    position:absolute; left:50%; top:0; height:100%; width:auto; max-width:none;
-    aspect-ratio:1200/799; transform:translateX(-50%);
+    position: absolute;
+    left: 50%;
+    bottom: 0;
+    height: 108%;
+    width: auto;
+    max-width: none;
+    aspect-ratio: 1200 / 799;
+    transform: translateX(-50%);
   }
   #home .lr-image img,
   #contact .cx-photo img {
