@@ -8,12 +8,12 @@
     background: radial-gradient(ellipse 85% 65% at 38% 38%,#f3faff 0%,#dceefa 46%,#b5d8f3 86%,#a1c9eb 100%);
   }
 
-  /* Garder le bas du portrait sur le bord de l’ovale et environ 8 % d’air au-dessus de la tête. */
+  /* Garder le bas du portrait sur le bord de l’ovale et 5 % de marge au-dessus de la tête. */
   #home .lr-image img {
     position: absolute;
     left: 50%;
     bottom: 0;
-    height: 108%;
+    height: 111.1307%;
     width: auto;
     max-width: none;
     aspect-ratio: 1200 / 799;
