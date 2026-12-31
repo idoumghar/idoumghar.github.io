@@ -8,6 +8,25 @@
   }
 }
 
+@media (scripting: none) {
+  #page-top > #mainNav,
+  #page-top > .back-to-top {
+    display: none;
+  }
+  #page-top > section:not(#home) {
+    margin-top: 0;
+  }
+  #page-top > #home {
+    padding-top: 0;
+  }
+  noscript nav {
+    padding: 2rem;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1rem;
+  }
+}
+
 /* Les symboles SVG sont utilisés par les icônes de plusieurs rubriques. */
 .icon-definitions {
   position: absolute;

@@ -1,7 +1,7 @@
 // Awards and Honors
 
-document.getElementById('honors').addEventListener(
-  'sectioninit',
+document.addEventListener(
+  'sectioninit:honors',
   () => {
     const section = document.getElementById('honors');
     const menu = section.querySelector('.honors-tabs');

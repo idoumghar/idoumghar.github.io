@@ -1,7 +1,7 @@
 // Contact
 
-document.getElementById('contact').addEventListener(
-  'sectioninit',
+document.addEventListener(
+  'sectioninit:contact',
   () => {
     const root = document.getElementById('contact');
     function contactLink(button) {

@@ -1,7 +1,7 @@
 // Some Pictures
 
-document.getElementById('moncaroussel').addEventListener(
-  'sectioninit',
+document.addEventListener(
+  'sectioninit:moncaroussel',
   () => {
     const section = document.getElementById('moncaroussel');
     const source = section.querySelector('#si-source');

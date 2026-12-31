@@ -1,7 +1,7 @@
 // Research and Scientific Contributions
 
-document.getElementById('publications').addEventListener(
-  'sectioninit',
+document.addEventListener(
+  'sectioninit:publications',
   () => {
     const section = document.getElementById('publications');
     const menu = section.querySelector('.rp-navigation');

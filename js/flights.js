@@ -1,7 +1,7 @@
 // My Flight Log
 
-document.getElementById('flights').addEventListener(
-  'sectioninit',
+document.addEventListener(
+  'sectioninit:flights',
   () => {
     const section = document.getElementById('flights');
     const grid = section.querySelector('.flights-grid');

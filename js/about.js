@@ -1,21 +1,32 @@
 // About Me
 
-document.getElementById('about').addEventListener(
-  'sectioninit',
-  () => {
+document.addEventListener(
+  'sectioninit:about',
+  ({ detail }) => {
     const section = document.getElementById('about');
     const menu = section.querySelector('.about-tabs');
-    for (const [hash, panel] of [
-      ['#theses', 'panel-defended'],
-      ['#theses-in-progress', 'panel-in-progress'],
-    ]) {
-      const link = section.querySelector('a[href="' + hash + '"]');
-      const entries = document.getElementById(panel)?.querySelectorAll('ol > li, ul > li');
-      if (link && entries) link.textContent = link.textContent.replace(/^\d+/, entries.length);
+    // Teaching affiche les nombres calculés à partir de la liste des thèses.
+    let countsRequested = false;
+    function updateTheses() {
+      if (countsRequested) return;
+      countsRequested = true;
+      detail
+        .thesisCounts()
+        .then((counts) => {
+          for (const [anchor, count] of Object.entries(counts)) {
+            const link = section.querySelector('a[href$="#' + anchor + '"]');
+            if (link) link.textContent = link.textContent.replace(/^\d+/, count);
+          }
+        })
+        .catch(() => {
+          countsRequested = false;
+        });
     }
+
     const tabs = Array.from(menu.querySelectorAll('button'));
     const topics = tabs.map((tab) => section.querySelector('#' + tab.getAttribute('aria-controls')));
     function activate(index) {
+      if (topics[index].id === 'about-teaching') updateTheses();
       tabs.forEach((tab, i) => {
         const current = i === index;
         tab.setAttribute('aria-selected', String(current));

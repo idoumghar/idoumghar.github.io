@@ -1,7 +1,7 @@
 // My Research Projects
 
-document.getElementById('research').addEventListener(
-  'sectioninit',
+document.addEventListener(
+  'sectioninit:research',
   () => {
     const section = document.getElementById('research');
     const mainNav = document.getElementById('mainNav');
