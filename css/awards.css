@@ -1,0 +1,388 @@
+/* Awards and Honors */
+
+/* Awards and Honors: two distinctions per subject. */
+#honors {
+  --award-ink: #132e4a;
+  --award-blue: #0964b0;
+  --award-tint: #ebf3fb;
+  --award-line: #cee1f2;
+  background: #fff;
+  color: #324a63;
+}
+#honors .honors-banner {
+  position: relative;
+  isolation: isolate;
+  display: grid;
+  place-content: center;
+  min-height: clamp(6rem, 15vw, 9rem);
+  padding: 1rem 1rem 2.2rem;
+  background: linear-gradient(112deg, #084f8c, #086abd 69%, #0a77c6);
+  text-align: center;
+}
+#honors .honors-banner svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: calc(100% + 1px);
+  z-index: -1;
+  fill: none;
+}
+#honors-title {
+  margin: 0;
+  color: white;
+  font-size: clamp(1.25rem, 4vw, 2.4rem);
+  line-height: 1.12;
+  letter-spacing: 0.012em;
+  font-weight: 750;
+}
+#honors .line-mf {
+  background: #8ed2ff;
+  margin: 0.65rem auto 0;
+  width: 2.4rem;
+  height: 0.22rem;
+}
+#honors .honors-layout {
+  width: 91%;
+  max-width: 62rem;
+  margin: auto;
+  padding: clamp(1.5rem, 4vw, 2.5rem) 0 clamp(1.5rem, 3vw, 2.5rem);
+}
+#honors .honors-tabs:not([hidden]) {
+  --circle: clamp(2.6rem, 6.6vw, 3.2rem);
+  position: relative;
+  isolation: isolate;
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  margin-bottom: 1.15rem;
+}
+#honors .honors-tabs::before {
+  content: '';
+  position: absolute;
+  z-index: -1;
+  top: calc(var(--circle) / 2);
+  left: 10%;
+  right: 10%;
+  height: 1px;
+  background: var(--award-line);
+}
+#honors button {
+  border: 0;
+  background: none;
+  padding: 0;
+  cursor: pointer;
+  font: inherit;
+  color: inherit;
+}
+#honors :is(button, a, [role='tabpanel']) {
+  scroll-margin-block: 6rem 2rem;
+}
+#honors :focus-visible {
+  outline: 2px solid var(--award-blue);
+  outline-offset: 0.25rem;
+}
+#honors [role='tab'] {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.65rem;
+  color: #53687d;
+  font-weight: 550;
+  font-size: clamp(0.8rem, 2vw, 1.05rem);
+  line-height: 1.35;
+  text-align: center;
+}
+#honors .honor-icon {
+  display: grid;
+  place-items: center;
+  width: var(--circle);
+  height: var(--circle);
+  border-radius: 50%;
+  background: var(--award-tint);
+  color: var(--award-blue);
+  box-shadow: 0 0 0 0.4rem white;
+}
+#honors .honor-icon svg {
+  width: 52%;
+  height: 52%;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.75;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+#honors [role='tab']:hover,
+#honors [aria-selected='true'] {
+  color: var(--award-blue);
+}
+#honors [aria-selected='true'] {
+  font-weight: 700;
+}
+#honors [aria-selected='true'] .honor-icon {
+  background: #086abd;
+  color: white;
+  box-shadow:
+    0 0 0 0.3rem var(--award-tint),
+    0 0 0 0.55rem white;
+}
+#honors .honor-group h3 {
+  margin: 1.5rem 0 0;
+  font-size: 1.45rem;
+  color: var(--award-blue);
+  font-weight: 650;
+}
+#honors .honor-row {
+  display: grid;
+  grid-template-columns: 32% minmax(0, 1fr);
+  column-gap: 5%;
+  align-items: center;
+  padding: clamp(1.35rem, 3.2vw, 2.1rem) 0;
+}
+#honors .honor-row + .honor-row {
+  border-top: 1px solid var(--award-line);
+}
+#honors .honor-media {
+  display: grid;
+  place-items: center;
+  min-width: 0;
+}
+#honors .honor-media > * {
+  display: block;
+  min-width: 0;
+  max-width: 100%;
+}
+#honors .honor-media button {
+  cursor: zoom-in;
+}
+#honors .honor-media img {
+  display: block;
+  width: auto;
+  height: auto;
+  max-width: 100%;
+  max-height: clamp(8.5rem, 19vw, 11rem);
+  border-radius: 0.25rem;
+  box-shadow: 0 5px 16px rgba(20, 58, 94, 0.14);
+}
+#honors .honor-logo img {
+  max-height: 8.25rem;
+  box-shadow: none;
+}
+#honors .honor-meta {
+  margin: 0 0 0.38rem;
+  color: var(--award-blue);
+  font-weight: 650;
+  font-size: clamp(0.8rem, 1.9vw, 0.92rem);
+  line-height: 1.35;
+}
+#honors h4 {
+  margin: 0;
+  font-size: clamp(1.19rem, 3vw, 1.58rem);
+  font-weight: 680;
+  letter-spacing: -0.022em;
+  line-height: 1.2;
+  text-wrap: balance;
+  color: var(--award-ink);
+}
+#honors .description {
+  margin: 0.55rem 0 0;
+  font-size: clamp(0.92rem, 2vw, 1rem);
+  line-height: 1.5;
+  text-align: left;
+  text-wrap: pretty;
+  overflow-wrap: anywhere;
+}
+#honors a {
+  color: #075ca4;
+  text-decoration: underline;
+  text-underline-offset: 0.18em;
+}
+#honors h4 a,
+#honors .description a:only-child {
+  color: inherit;
+  text-decoration: none;
+}
+#honors .description a:only-child::after {
+  content: '\f08e';
+  margin-left: 0.32em;
+  font: normal 0.83em FontAwesome;
+  color: var(--award-blue);
+}
+#honors a:hover,
+#honors a:focus-visible {
+  color: #075ca4;
+  text-decoration: underline;
+}
+#honors .honor-tools {
+  display: flex;
+  flex-wrap: wrap;
+  column-gap: 1.15rem;
+  margin: 0.38rem 0 -0.5rem;
+}
+#honors .honor-tools button,
+#honors .honor-viewer button {
+  display: inline-flex;
+  gap: 0.42rem;
+  align-items: center;
+  min-height: 2.2rem;
+  color: var(--award-blue);
+  font-size: 0.9rem;
+  font-weight: 600;
+  line-height: 1.3;
+}
+#honors .honor-tools button:hover {
+  text-decoration: underline;
+  text-underline-offset: 0.18em;
+}
+#honors .honor-viewer {
+  margin: auto;
+  padding: 0;
+  border: 0;
+  border-radius: 0.6rem;
+  width: fit-content;
+  max-width: 94vw;
+  max-height: 94vh;
+  max-height: 94dvh;
+  color: var(--award-ink);
+  background: white;
+  box-shadow: 0 1rem 4rem #07142255;
+  overscroll-behavior: contain;
+}
+#honors .honor-viewer:not([open]) {
+  display: none;
+}
+#honors .honor-viewer::backdrop {
+  background: rgba(7, 20, 34, 0.82);
+}
+html:has(#honors .honor-viewer[open]) {
+  overflow: hidden;
+}
+#honors .honor-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.8rem;
+  padding: 0.5rem 1rem;
+  font-size: 0.93rem;
+  font-weight: 600;
+}
+#honors .honor-viewer button {
+  min-width: 2.75rem;
+  min-height: 2.75rem;
+  justify-content: center;
+}
+#honors .honor-viewer img {
+  display: block;
+  margin: auto;
+  width: auto;
+  height: auto;
+  max-width: min(94vw, 80rem);
+  max-height: calc(94vh - 4rem);
+  max-height: calc(94dvh - 4rem);
+}
+@media screen {
+  #honors [role='tabpanel'] > h3 {
+    display: none;
+  }
+}
+@media (pointer: coarse) {
+  #honors .honor-tools button {
+    min-height: 2.75rem;
+  }
+}
+@media screen and (max-width: 620px) {
+  #honors .honors-layout {
+    width: 95%;
+    padding-block: 1.5rem 1rem;
+  }
+  #honors .honors-tabs:not([hidden]) {
+    --circle: 2.38rem;
+    margin-bottom: 0.8rem;
+  }
+  #honors [role='tab'] {
+    gap: 0.54rem;
+    font-size: clamp(0.69rem, 3.05vw, 0.86rem);
+    letter-spacing: -0.015em;
+  }
+  #honors .honor-group {
+    width: 94%;
+    margin: auto;
+  }
+  #honors .honor-tools {
+    column-gap: 0.95rem;
+  }
+  #honors .honor-tools button {
+    min-height: 2.75rem;
+    font-size: 0.86rem;
+  }
+  #honors .honor-media img {
+    max-height: 7.3rem;
+  }
+  #honors .honor-logo img {
+    max-height: 6rem;
+  }
+}
+@media screen and (max-width: 500px) {
+  #honors .honor-row {
+    grid-template-columns: minmax(0, 1fr) 30%;
+    column-gap: 4%;
+    padding: 1.3rem 0;
+  }
+  #honors .honor-copy {
+    display: contents;
+  }
+  #honors .honor-lead {
+    grid-area: 1/1;
+  }
+  #honors .honor-media {
+    grid-area: 1/2;
+  }
+  #honors .honor-media img {
+    max-height: 5.2rem;
+  }
+  #honors .description,
+  #honors .honor-tools {
+    grid-column: 1/-1;
+  }
+  #honors .description {
+    margin-top: 0.85rem;
+  }
+  #honors .honor-meta {
+    font-size: 0.78rem;
+  }
+  #honors h4 {
+    font-size: clamp(1.06rem, 4.75vw, 1.24rem);
+  }
+}
+@media print {
+  #honors .honors-tabs,
+  #honors .honor-tools,
+  #honors .honor-viewer,
+  #honors .honors-banner svg,
+  #honors .line-mf {
+    display: none !important;
+  }
+  #honors .honors-banner {
+    min-height: 0;
+    padding: 1rem 0;
+    background: none;
+  }
+  #honors-title {
+    color: #132e4a;
+  }
+  #honors .honors-layout {
+    width: 100%;
+    padding: 0;
+  }
+  #honors .honor-group[hidden] {
+    display: block !important;
+  }
+  #honors .honor-group h3 {
+    break-after: avoid;
+  }
+  #honors .honor-row {
+    break-inside: avoid;
+    padding: 1.1rem 0;
+  }
+  #honors .honor-media img {
+    max-height: 7rem;
+  }
+}

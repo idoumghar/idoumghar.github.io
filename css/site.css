@@ -1,0 +1,437 @@
+/* Styles communs et navigation */
+
+/* Affichage initial avant que navigation.js active la rubrique demandée. */
+@media (scripting: enabled) {
+  #page-top:not(.site-ready) > section:not(#home),
+  #page-top:not(.site-ready):has(:target:not(#home)) > #home {
+    display: none !important;
+  }
+}
+
+/* Les symboles SVG sont utilisés par les icônes de plusieurs rubriques. */
+.icon-definitions {
+  position: absolute;
+}
+
+/* Éléments communs et menu principal */
+
+body {
+  background-color: #f5f5f5;
+  color: #4e4e4e;
+}
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+  color: #1e1e1e;
+}
+a {
+  color: #1e1e1e;
+  transition: color 0.3s ease;
+}
+a:hover {
+  color: #0078ff;
+  text-decoration: none;
+}
+.bg-image {
+  background-repeat: no-repeat;
+  background-attachment: fixed;
+  background-size: cover;
+  background-position: center center;
+}
+@media (max-width: 768px) {
+  .bg-image {
+    background-attachment: scroll;
+  }
+}
+.display-table {
+  width: 100%;
+  height: 100%;
+  display: table;
+}
+.table-cell {
+  display: table-cell;
+  vertical-align: middle;
+}
+.navbar-b {
+  transition:
+    background-color 0.4s ease,
+    padding 0.4s ease,
+    box-shadow 0.4s ease;
+  will-change: background-color;
+  background-color: transparent;
+  padding-top: 1.563rem;
+  padding-bottom: 1.563rem;
+}
+.navbar-b.navbar-reduce {
+  box-shadow: 0 6px 9px 0 rgba(0, 0, 0, 0.06);
+}
+.navbar-b.navbar-trans .nav-item,
+.navbar-b.navbar-reduce .nav-item {
+  position: relative;
+  padding-right: 10px;
+  padding-left: 0;
+}
+.navbar-b.navbar-trans .nav-link,
+.navbar-b.navbar-reduce .nav-link {
+  color: #fff;
+  text-transform: uppercase;
+  font-weight: 600;
+}
+.navbar-b.navbar-trans .nav-link:before,
+.navbar-b.navbar-reduce .nav-link:before {
+  content: '';
+  position: absolute;
+  margin-left: 0;
+  width: 0;
+  bottom: 0;
+  left: 0;
+  height: 2px;
+  transition: width 400ms ease;
+}
+.navbar-b.navbar-trans .nav-link:hover,
+.navbar-b.navbar-reduce .nav-link:hover {
+  color: #1b1b1b;
+}
+.navbar-b.navbar-trans .nav-link:hover:before,
+.navbar-b.navbar-reduce .nav-link:hover:before {
+  width: 35px;
+}
+.navbar-b.navbar-trans .active > .nav-link:before,
+.navbar-b.navbar-reduce .active > .nav-link:before {
+  width: 35px;
+}
+.navbar-b.navbar-trans .nav-link:before {
+  background-color: #fff;
+}
+.navbar-b.navbar-trans .nav-link:hover {
+  color: #fff;
+}
+.navbar-b.navbar-trans .active > .nav-link {
+  color: #fff;
+}
+.navbar-b.navbar-reduce {
+  background-color: #fff;
+  padding-top: 15px;
+  padding-bottom: 15px;
+}
+.navbar-b.navbar-reduce .nav-link {
+  color: #0078ff;
+}
+.navbar-b.navbar-reduce .nav-link:before {
+  background-color: #0078ff;
+}
+.navbar-b.navbar-reduce .nav-link:hover {
+  color: #0078ff;
+}
+.navbar-b.navbar-reduce .active > .nav-link {
+  color: #0078ff;
+}
+.navbar-b.navbar-reduce .navbar-toggler span {
+  background-color: #1b1b1b;
+}
+.intro {
+  height: 100vh;
+  position: relative;
+  color: #fff;
+}
+.intro .intro-content {
+  text-align: center;
+  position: absolute;
+}
+.intro .overlay-itro {
+  background-color: rgba(0, 0, 0, 0.6);
+  position: absolute;
+  top: 0;
+  left: 0;
+  padding: 0;
+  height: 100%;
+  width: 100%;
+  opacity: 0.9;
+}
+.intro .intro-title {
+  color: #fff;
+  font-weight: 600;
+  font-size: 3rem;
+}
+.intro .intro-subtitle {
+  font-size: 1.5rem;
+  font-weight: 300;
+}
+.intro .text-slider-items {
+  display: none;
+}
+
+#mainNav .nav-item {
+  padding: 0;
+}
+#mainNav .nav-link {
+  text-align: center;
+  white-space: nowrap;
+}
+#mainNav .nav-link::before {
+  left: 50%;
+  margin-left: 0;
+  transform: translateX(-50%);
+}
+@media (min-width: 768px) {
+  #mainNav .container {
+    max-width: 1110px;
+    padding-inline: 0;
+  }
+  #mainNav .nav-link {
+    padding: 0.75rem clamp(0.5rem, 2vw - 0.35rem, 1.375rem);
+    font-size: clamp(0.875rem, 1.7vw, 1rem);
+  }
+}
+@media (max-width: 767.98px) {
+  #mainNav .nav-link {
+    padding-block: 0.625rem;
+  }
+  #mainNav .navbar-collapse {
+    max-height: calc(100vh - 6rem);
+    overflow-y: auto;
+  }
+  #mainNav .navbar-toggler {
+    min-height: 44px;
+  }
+}
+
+/* Présentation commune aux photos et aux vols */
+
+:is(#moncaroussel, #flights) .honorsclass {
+  padding: 2.25rem 15px 3rem;
+}
+#flights .flights-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  grid-auto-rows: 1fr;
+  gap: 1.5rem;
+}
+:is(#moncaroussel, #flights) .box {
+  display: grid;
+  grid-template-rows: auto auto 1fr;
+  min-width: 0;
+  gap: 1rem;
+  margin: 0;
+  padding: 1.1rem 1.35rem 1.35rem;
+  background: #fff;
+  border: 1px solid #d5e0eb;
+  border-bottom: 3px solid #0978d1;
+  box-shadow: 0 2px 6px rgba(34, 63, 90, 0.06);
+  transition: box-shadow 0.2s ease;
+}
+:is(#moncaroussel, #flights) .box:hover,
+:is(#moncaroussel, #flights) .box:focus-within {
+  transform: none;
+  box-shadow: 0 4px 16px rgba(34, 63, 90, 0.13);
+}
+:is(#moncaroussel, #flights) .title {
+  grid-column: 1/-1;
+  display: grid;
+  align-items: center;
+  min-height: calc(2.6em + 0.75rem + 1px);
+  margin: 0;
+  padding: 0 0 0.75rem;
+  border-bottom: 1px solid #dfe7ef;
+  text-align: center;
+  text-wrap: balance;
+  font-size: 1.15rem;
+  font-weight: 600;
+  line-height: 1.3;
+}
+#flights .work-img {
+  height: 11rem;
+  overflow: visible;
+  align-self: center;
+}
+#flights .work-img a,
+#flights .work-img img {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+#flights .work-img img {
+  object-fit: contain;
+}
+:is(#moncaroussel, #flights) .description {
+  padding: 0;
+  font-size: 0.9375rem;
+  line-height: 1.5;
+  text-align: justify;
+  text-align-last: start;
+  text-wrap: pretty;
+  overflow-wrap: break-word;
+  -webkit-hyphens: auto;
+  hyphens: auto;
+}
+:is(#moncaroussel, #flights) .description a {
+  color: inherit;
+}
+:is(#moncaroussel, #flights) .description a:not(:only-child) {
+  color: #075ca4;
+}
+:is(#moncaroussel, #flights) a:hover,
+:is(#moncaroussel, #flights) a:focus-visible {
+  color: #075ca4;
+  text-decoration: underline;
+}
+
+@media (min-width: 1200px) {
+  #flights .box {
+    grid-template-columns: 38% minmax(0, 1fr);
+    grid-template-rows: auto 1fr;
+    align-items: center;
+    column-gap: 1.2rem;
+  }
+  #flights .work-img {
+    height: 10.25rem;
+  }
+}
+@media (max-width: 767px) {
+  #flights .flights-grid {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 1.1rem;
+  }
+  :is(#moncaroussel, #flights) .honorsclass {
+    padding-block: 1.75rem 2rem;
+  }
+  :is(#moncaroussel, #flights) .box {
+    padding: 1.1rem;
+  }
+  #flights .work-img {
+    height: clamp(9rem, 45vw, 12rem);
+  }
+  :is(#moncaroussel, #flights) .title {
+    font-size: clamp(1rem, 5vw, 1.15rem);
+  }
+}
+
+/* Section titles double as full-width dividers when scrolling. */
+#page-top > section:not(#home) {
+  scroll-margin-top: 4.875rem;
+}
+#page-top .section-band {
+  padding: 1.75rem 1rem;
+  text-align: center;
+  color: #fff;
+  background: linear-gradient(105deg, #095596, #086dc1);
+}
+#page-top .section-band .title-a {
+  color: inherit;
+  margin: 0;
+  padding: 0;
+  font-size: clamp(1.75rem, 3.2vw, 2.4rem);
+  line-height: 1.2;
+  text-wrap: balance;
+  overflow-wrap: break-word;
+}
+#page-top .section-band .line-mf {
+  width: 2.6rem;
+  height: 4px;
+  background: #8ed2ff;
+  margin: 0.75rem auto 0;
+}
+@media (max-width: 767px) {
+  #page-top .section-band {
+    padding-block: 1.35rem;
+  }
+  #page-top .section-band .title-a {
+    font-size: clamp(1.38rem, 6.45vw, 1.75rem);
+  }
+  #page-top .section-band .line-mf {
+    height: 3px;
+    margin-top: 0.6rem;
+  }
+}
+
+/* Navigation et accueil partagent le dégradé des bandeaux de section. */
+#page-top {
+  --home-wave: url('../img/home-wave.svg');
+  --profile-blue: #0964b0;
+  --section-blue: linear-gradient(112deg, #084f8c, #086abd 69%, #0a77c6);
+  --nav-space: 78px;
+}
+#mainNav {
+  background: var(--section-blue);
+  padding-block: 15px;
+  box-shadow: inset 0 -1px rgba(255, 255, 255, 0.16);
+}
+#mainNav .nav-link {
+  color: #fff;
+}
+#mainNav .nav-link::before {
+  background: #abe0ff;
+  border-radius: 2px;
+  height: 3px;
+}
+#mainNav .navbar-toggler span {
+  background-color: #fff;
+}
+#mainNav :is(.navbar-toggler, .nav-link):focus-visible {
+  outline: 2px solid #fff;
+  outline-offset: 1px;
+}
+
+@media (max-width: 767.98px) {
+  #page-top {
+    --nav-space: 74px;
+  }
+}
+@media (min-width: 768px) and (max-width: 941px) {
+  #page-top {
+    --nav-space: calc(54px + clamp(21px, 2.55vw, 24px));
+  }
+}
+
+/* Une seule rubrique à la fois, sous le bandeau commun. */
+#page-top {
+  background: #fff;
+  display: flow-root;
+}
+#page-top > section[hidden] {
+  display: none !important;
+}
+#page-top > section:not(#home) {
+  margin-top: var(--nav-space);
+  scroll-margin-top: var(--nav-space);
+}
+#page-top > section:focus {
+  outline: none;
+}
+#mainNav .nav-link[aria-current='page']::before {
+  width: 35px;
+}
+#mainNav .nav-link:not([aria-current]):hover::before {
+  width: 17px;
+}
+#mainNav .nav-link:not([aria-current]):hover {
+  color: #d5eeff;
+}
+
+#mainNav.is-scrolled {
+  box-shadow: 0 3px 12px rgba(9, 53, 92, 0.16);
+}
+#mainNav .navbar-toggler:not(.collapsed) span:is(:first-child, :last-child) {
+  top: 16px;
+}
+.back-to-top.is-visible {
+  display: block;
+}
+@media (prefers-reduced-motion: reduce) {
+  #mainNav *,
+  #mainNav .nav-link::before {
+    transition: none;
+  }
+}
+@media print {
+  #page-top > section:not(#home) {
+    margin-top: 0;
+  }
+  #mainNav,
+  .back-to-top {
+    display: none !important;
+  }
+}

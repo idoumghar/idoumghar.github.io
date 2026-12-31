@@ -1,0 +1,680 @@
+/* My Flight Log */
+
+/* My Flight Log · Panorama */
+#flog {
+  container: flightlog / inline-size;
+}
+#flog .fl-page {
+  --white: #fff;
+  --text: #324a63;
+  --muted: #506881;
+  --ink: #0665b2;
+  --fill: #086abd;
+  --wash: #eaf4fd;
+  --round: 10px;
+  --space: 22px;
+  display: flex;
+  flex-direction: column;
+  position: relative;
+  isolation: isolate;
+  font:
+    400 clamp(14px, 2.1cqw, 16px) / 1.46 -apple-system,
+    BlinkMacSystemFont,
+    'Segoe UI',
+    Roboto,
+    Arial,
+    sans-serif;
+  color: var(--text);
+  background: var(--white);
+  text-align: left;
+  overflow: hidden;
+  letter-spacing: normal;
+  -webkit-font-smoothing: antialiased;
+}
+#flog .fl-page * {
+  box-sizing: border-box;
+  min-width: 0;
+}
+#flog .fl-page [hidden] {
+  display: none !important;
+}
+#flog .fl-page :is(h2, h3, p, button, a, time) {
+  color: inherit;
+  font: inherit;
+  letter-spacing: inherit;
+  margin: 0;
+  padding: 0;
+}
+#flog .fl-page button {
+  border: 0;
+  background: transparent;
+  appearance: none;
+  text-align: inherit;
+  max-width: 100%;
+}
+#flog .fl-page a {
+  text-decoration: none;
+}
+#flog .fl-page img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  padding: 0;
+  object-fit: cover;
+  opacity: 1;
+}
+#flog .fl-icon {
+  width: 1.2em;
+  height: 1.2em;
+  display: inline-block;
+  vertical-align: -0.18em;
+  flex: none;
+  stroke: currentColor;
+  stroke-width: 1.8;
+  fill: none;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+#flog .fl-banner {
+  display: grid;
+  place-items: center;
+  position: relative;
+  isolation: isolate;
+  text-align: center;
+  min-height: clamp(94px, 15cqw, 144px);
+  padding: 17px 3.2% 36px;
+  background: linear-gradient(112deg, #084f8c, #086abd 69%, #0a77c6);
+}
+#flog .fl-banner svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: calc(100% + 1px);
+  z-index: -1;
+  fill: none;
+}
+#flog .fl-banner h2 {
+  font-size: clamp(22px, 4cqw, 38px);
+  text-wrap: balance;
+  font-weight: 750;
+  color: #fff;
+  line-height: 1.14;
+  letter-spacing: 0.012em;
+  text-transform: uppercase;
+}
+#flog .fl-banner h2::after {
+  display: block;
+  content: '';
+  width: 38px;
+  height: 3.5px;
+  background: #8ed2ff;
+  margin: 10px auto 0;
+}
+#flog .fl-main {
+  width: 91%;
+  max-width: 935px;
+  margin: 0 auto;
+  padding: clamp(23px, 3cqw, 38px) 0 clamp(32px, 4cqw, 54px);
+}
+#flog .fl-page .fl-story {
+  line-height: 1.54;
+  text-wrap: pretty;
+  overflow-wrap: anywhere;
+}
+#flog .fl-page .fl-shot {
+  position: relative;
+  display: block;
+  overflow: hidden;
+  border-radius: var(--round);
+  width: 100%;
+  aspect-ratio: 16/9;
+  background: var(--wash);
+  color: white;
+}
+#flog .fl-shot .fl-action {
+  position: absolute;
+  inset: 0;
+  margin: auto;
+  display: grid;
+  place-items: center;
+  width: clamp(40px, 6.5cqw, 55px);
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: #09253cc2;
+  box-shadow: 0 0 0 1.5px #ffffffcc;
+  backdrop-filter: blur(4px);
+}
+#flog .fl-shot .fl-action svg {
+  width: 46%;
+  height: 46%;
+}
+#flog .fl-shot .fl-enlarge {
+  inset: 10px 10px auto auto;
+  margin: 0;
+  width: 33px;
+  box-shadow: none;
+}
+#flog .fl-shot .fl-enlarge svg {
+  width: 54%;
+  height: 54%;
+}
+#flog .fl-page .fl-shot:is(:hover, :focus-visible) .fl-action {
+  background: var(--fill);
+}
+#flog .fl-meta {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  column-gap: 17px;
+  row-gap: 6px;
+  color: var(--muted);
+  font-size: clamp(13px, 1.93cqw, 15px);
+  font-weight: 540;
+  line-height: 1.36;
+}
+#flog .fl-meta span {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+#flog .fl-meta .fl-icon {
+  color: var(--ink);
+  width: 1.1em;
+  height: 1.1em;
+}
+#flog .fl-meta .fl-aircraft svg {
+  transform: rotate(-30deg);
+}
+#flog .fl-links {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 5px clamp(13px, 2.5cqw, 24px);
+}
+#flog .fl-links .fl-file {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-weight: 620;
+  font-size: clamp(13px, 2.02cqw, 15px);
+  color: var(--ink);
+  min-height: 34px;
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+#flog .fl-file:is(:hover, :focus-visible) {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+#flog .fl-pano .fl-hero {
+  aspect-ratio: 2.52;
+  isolation: isolate;
+}
+#flog .fl-hero::before {
+  position: absolute;
+  content: '';
+  inset: 0;
+  background: linear-gradient(0deg, #071d34eb, #10284288 25%, transparent 61%);
+  z-index: 1;
+}
+#flog .fl-page .fl-hero .fl-action {
+  z-index: 2;
+}
+#flog .fl-hero .fl-overlay {
+  position: absolute;
+  inset: auto 4% 8%;
+  z-index: 2;
+  display: grid;
+  gap: 6px;
+  text-shadow: 0 1px 5px #02192b99;
+}
+#flog .fl-overlay b {
+  letter-spacing: -0.023em;
+  font-weight: 675;
+  font-size: clamp(24px, 4cqw, 38px);
+  line-height: 1.1;
+}
+#flog .fl-overlay span {
+  font-size: clamp(13px, 2cqw, 17px);
+  font-weight: 540;
+  letter-spacing: 0.055em;
+}
+#flog .fl-strip {
+  --gap: clamp(7px, 1.6cqw, 14px);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: var(--gap);
+  width: 99%;
+  margin: 18px auto 0;
+}
+#flog .fl-strip .fl-thumb {
+  display: block;
+  position: relative;
+  overflow: hidden;
+  background: var(--wash);
+  color: var(--ink);
+  flex: 0 1 calc((100% + var(--gap)) / var(--columns, 1) - var(--gap) - 0.1px);
+  max-width: 125px;
+  aspect-ratio: 1.62;
+  border-radius: calc(var(--round) * 0.65);
+}
+#flog :is(.fl-hero, .fl-thumb) > :is(img, canvas) {
+  display: block;
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+#flog .fl-thumb:not([aria-pressed='true']) :is(img, canvas) {
+  opacity: 0.72;
+}
+#flog .fl-thumb:hover :is(img, canvas) {
+  opacity: 1;
+}
+#flog .fl-thumb[aria-pressed='true'] {
+  box-shadow:
+    0 0 0 2px var(--white),
+    0 0 0 4px var(--ink);
+}
+#flog .fl-browse {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  margin: 15px auto 0;
+}
+#flog .fl-browse button {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  background: var(--wash);
+  color: var(--ink);
+}
+#flog .fl-browse button:enabled:hover {
+  background: var(--fill);
+  color: #fff;
+}
+#flights #flog .fl-browse button:disabled {
+  opacity: 0.4;
+  cursor: default;
+}
+#flog .fl-browse .fl-range {
+  border: 0;
+  background-color: var(--white);
+  color: var(--ink);
+  font: inherit;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  max-width: 100%;
+  min-height: 36px;
+  cursor: pointer;
+  scroll-margin-block: 90px 20px;
+}
+#flog .fl-range:focus-visible {
+  outline: 2px solid #0978d1;
+  outline-offset: 3px;
+}
+#flog .fl-browse:not([hidden]) + .fl-pano-text .fl-meta {
+  margin-top: 12px;
+}
+@media (pointer: coarse) {
+  #flog .fl-browse button {
+    height: 44px;
+    width: 44px;
+  }
+  #flog .fl-browse .fl-range {
+    min-height: 44px;
+    font-size: 16px;
+  }
+}
+#flog .fl-page .fl-collection {
+  object-position: center top;
+}
+#flog .fl-hero .fl-collection {
+  object-position: center 19%;
+}
+#flog .fl-hero .fl-overlay {
+  overflow-wrap: anywhere;
+}
+#flog .fl-pano .fl-meta {
+  margin: var(--space) auto 0;
+  justify-content: center;
+}
+#flog .fl-pano .fl-story {
+  max-width: 730px;
+  margin: 12px auto 0;
+  text-align: center;
+  text-wrap: balance;
+}
+#flog .fl-pano .fl-links {
+  justify-content: center;
+  margin-top: 8px;
+}
+#flights {
+  padding: 0;
+  background: #fff;
+}
+#flights #flog button {
+  cursor: pointer;
+}
+#flights #flog :is(button, a) {
+  scroll-margin-block: 90px 20px;
+}
+#flights #flog .fl-thumb:focus-visible {
+  outline-offset: 5px;
+}
+#flights #flog .fl-hero,
+#flights #flog .fl-hero:hover {
+  text-decoration: none;
+  color: #fff;
+}
+#flights #flog .fl-file:hover {
+  color: var(--ink);
+}
+#flights > .honorsclass[hidden] {
+  display: none !important;
+}
+#flights.fl-at-corner ~ .back-to-top:not(:focus) {
+  visibility: hidden;
+}
+@media (min-width: 1024px) and (max-height: 840px) {
+  #flog .fl-main {
+    max-width: 785px;
+    padding: 22px 0 32px;
+  }
+  #flog .fl-banner {
+    min-height: 110px;
+    padding: 14px 0 30px;
+  }
+}
+@container flightlog (max-width:670px) {
+  #flog .fl-page {
+    --space: 17px;
+  }
+  #flog .fl-pano .fl-hero {
+    aspect-ratio: 1.7;
+  }
+  #flog .fl-hero::before {
+    background: linear-gradient(0deg, #071d34ed, #10284299 30%, transparent 65%);
+  }
+  #flog .fl-pano .fl-meta {
+    gap: 9px 14px;
+  }
+  #flog .fl-hero .fl-collection {
+    object-position: center top;
+  }
+}
+@container flightlog (max-width:540px) {
+  #flog .fl-page .fl-meta {
+    font-size: 13px;
+    column-gap: 12px;
+  }
+  #flog .fl-pano .fl-hero {
+    aspect-ratio: 1.24;
+  }
+  #flog .fl-overlay b {
+    font-size: clamp(21px, 5.75cqw, 27px);
+    text-wrap: balance;
+  }
+  #flog .fl-strip {
+    --gap: 8px;
+    margin-top: 15px;
+  }
+  #flog .fl-strip .fl-thumb {
+    aspect-ratio: 1;
+    border-radius: 5px;
+  }
+}
+@container flightlog (max-width:390px) {
+  #flog .fl-pano .fl-hero {
+    aspect-ratio: 1.1;
+  }
+  #flog .fl-strip {
+    --gap: 10px;
+    max-width: 265px;
+  }
+  #flog .fl-strip .fl-thumb {
+    aspect-ratio: 1.3;
+  }
+}
+@media (pointer: coarse) {
+  #flog .fl-links .fl-file {
+    min-height: 44px;
+  }
+  #flog .fl-strip .fl-thumb {
+    min-height: 44px;
+  }
+}
+@media print {
+  #flog .fl-main {
+    display: none;
+  }
+  #flights > .honorsclass[hidden] {
+    display: block !important;
+  }
+  #flights .flights-grid article {
+    break-inside: avoid;
+  }
+}
+#flights .flight-codes {
+  color: #155f9f;
+  font-size: 0.8rem;
+  letter-spacing: 0.045em;
+  line-height: 1.55;
+}
+#flights .flight-copy {
+  display: flex;
+  flex-direction: column;
+  gap: 0.68rem;
+  min-width: 0;
+  align-self: stretch;
+}
+#flights .flight-meta {
+  color: #4b6176;
+  font-size: 0.875rem;
+  line-height: 1.5;
+  text-align: center;
+}
+#flights time {
+  color: #263d51;
+  font-weight: 600;
+}
+#flights .flight-meta i {
+  color: #155f9f;
+  margin-right: 0.2rem;
+}
+#flights .flight-links {
+  display: flex;
+  gap: 0.28rem 0.95rem;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  margin-top: auto;
+  font-size: 0.9rem;
+  line-height: 1.5;
+}
+#flights .flight-links a {
+  display: inline-flex;
+  gap: 0.3rem;
+  align-items: center;
+  min-height: 2rem;
+  white-space: nowrap;
+  color: #075ca4;
+  font-weight: 600;
+}
+#flights .work-img {
+  display: grid;
+  place-items: center;
+  grid-template: 100% / 100%;
+}
+#flights .flight-cover {
+  position: relative;
+}
+#flights .flight-cover:has(video) {
+  height: auto;
+  aspect-ratio: 16/9;
+  max-width: calc(11rem * 16 / 9);
+}
+#flights .flight-cover:has(video) img {
+  position: absolute;
+  inset: 0;
+}
+#flights .flight-cover video {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  visibility: hidden;
+  pointer-events: none;
+}
+#flights .has-preview img {
+  visibility: hidden;
+}
+#flights .has-preview video {
+  visibility: visible;
+}
+#flights .flight-play {
+  position: absolute;
+  bottom: 0.45rem;
+  left: 0.45rem;
+  display: grid;
+  place-items: center;
+  width: 2rem;
+  height: 2rem;
+  padding-left: 0.14rem;
+  color: #fff;
+  background: rgba(15, 35, 56, 0.78);
+  border: 2px solid #fff;
+  border-radius: 50%;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.2);
+  font-size: 0.8rem;
+}
+#flights .flight-cover:is(:hover, :focus-visible) .flight-play {
+  background: #075ca4;
+}
+#flights :is(a, button):focus-visible {
+  outline: 2px solid #0978d1;
+  outline-offset: 3px;
+}
+@media (min-width: 768px) {
+  #flights .box:last-child:nth-child(odd) {
+    grid-column: 1/-1;
+    justify-self: center;
+    width: calc(50% - 0.75rem);
+  }
+}
+@media (min-width: 1200px) {
+  #flights .flight-meta {
+    text-align: left;
+  }
+  #flights .flight-links {
+    justify-content: flex-start;
+  }
+}
+@media (max-width: 767px) {
+  #flights .flight-links {
+    column-gap: 0.75rem;
+  }
+  #flights .flight-cover:has(video) {
+    max-width: calc(clamp(9rem, 45vw, 12rem) * 16 / 9);
+  }
+}
+@media (max-width: 359px) {
+  #flights .flight-links {
+    column-gap: 0.65rem;
+    font-size: 0.84rem;
+  }
+  #flights .flight-links a {
+    gap: 0.22rem;
+  }
+}
+@media (pointer: coarse) {
+  #flights .flight-links a {
+    min-height: 2.6rem;
+  }
+}
+#flight-viewer {
+  width: min(94vw, 64rem);
+  max-width: none;
+  padding: 0;
+  border: 0;
+  border-radius: 0.45rem;
+  color: #243b50;
+  background: white;
+  box-shadow: 0 16px 70px rgba(0, 0, 0, 0.3);
+}
+#flight-viewer:not([open]) {
+  display: none;
+}
+#flight-viewer::backdrop {
+  background: rgba(7, 20, 34, 0.78);
+}
+html:has(#flight-viewer[open]) {
+  overflow: hidden;
+}
+#flight-viewer .flight-viewer-head,
+#flight-viewer .flight-viewer-nav {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0.45rem 0.8rem;
+  gap: 0.5rem;
+}
+#flight-viewer h3 {
+  margin: 0;
+  font-size: 1.05rem;
+  font-weight: 600;
+  text-align: left;
+}
+#flight-viewer .flight-stage {
+  background: #0b1521;
+  display: grid;
+  place-items: center;
+}
+#flight-viewer .flight-stage :is(video, img) {
+  display: block;
+  object-fit: contain;
+  width: 100%;
+  height: auto;
+  max-height: min(78vh, calc(100vh - 11rem));
+  max-height: min(78dvh, calc(100dvh - 11rem));
+}
+#flight-viewer .flight-stage video {
+  aspect-ratio: 16/9;
+}
+#flight-viewer button {
+  display: grid;
+  place-items: center;
+  border: 0;
+  color: #075ca4;
+  background: #edf5fc;
+  flex: none;
+  height: 2.75rem;
+  width: 2.75rem;
+  border-radius: 50%;
+  cursor: pointer;
+}
+#flight-viewer button:hover {
+  color: white;
+  background: #075ca4;
+}
+#flight-viewer .flight-viewer-nav {
+  font-size: 0.9rem;
+}
+#flight-viewer .flight-open {
+  font-weight: 600;
+  color: #075ca4;
+}
+#flight-viewer .flight-open i {
+  margin-left: 0.15rem;
+}
