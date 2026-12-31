@@ -2182,7 +2182,7 @@
     </div>
     <div class="honors-layout">
       <div class="honors-tabs" role="tablist" aria-labelledby="honors-title" hidden>
-        <button type="button" role="tab" id="honors-tab-phd" aria-controls="honors-phd">
+        <button type="button" role="tab" id="honors-tab-phd" aria-controls="honors-phd" data-default>
           <span class="honor-icon" aria-hidden="true">
             <svg viewBox="0 0 24 24" focusable="false">
                 <path d="m1 9 11-5 11 5-11 5L1 9ZM5 11v5c3 3.5 11 3.5 14 0v-5M22 10v7"/>
@@ -2201,7 +2201,7 @@
           </span>
           Research
         </button>
-        <button type="button" role="tab" id="honors-tab-innovation" aria-controls="honors-innovation" data-default>
+        <button type="button" role="tab" id="honors-tab-innovation" aria-controls="honors-innovation">
           <span class="honor-icon" aria-hidden="true">
             <svg viewBox="0 0 24 24" focusable="false">
                 <path d="M9 17c0-4-4-4.3-4-9a7 7 0 0 1 14 0c0 4.7-4 5-4 9H9Zm0 3h6m-5 2h4M12 17v-6L9.5 8.5M12 11l2.5-2.5"/>
@@ -2489,7 +2489,12 @@
             tabs[next].focus();
           });
         });
-        activate(tabs.findIndex(tab => tab.hasAttribute('data-default')));
+        const defaultIndex = Math.max(0, tabs.findIndex(tab => tab.hasAttribute('data-default')));
+        section.addEventListener('sectionshown', () => {
+          const id = location.hash.slice(1);
+          const linked = tabs.findIndex((tab, i) => tab.id === id || groups[i].id === id);
+          activate(linked < 0 ? defaultIndex : linked);
+        });
         menu.hidden = false;
 
         // Keep the original links intact. Preview controls use the local artwork.
