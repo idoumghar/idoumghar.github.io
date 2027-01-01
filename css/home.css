@@ -27,10 +27,12 @@
 }
 .lr-flow .lr-inner {
   --prose-space: 0.72em;
+  --espace: clamp(22px, 2.2vw, 34px);
+  isolation: isolate;
   width: 89%;
   max-width: 1110px;
   margin: auto;
-  padding: clamp(28px, 4cqw, 55px) 0 clamp(32px, 4.2cqw, 58px);
+  padding-bottom: clamp(32px, 4.2cqw, 58px);
   font-size: clamp(15px, 1.66cqw, 16.5px);
 }
 .lr-flow :is(h1, p) {
@@ -38,24 +40,39 @@
   margin: 0;
   font: inherit;
 }
+.lr-flow .lr-identity {
+  grid-column: 1/-1;
+  grid-row: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  justify-self: start;
+  min-height: var(--bandeau);
+  width: min(49cqw, 525px);
+  padding: 18px 0;
+  margin-bottom: var(--espace);
+  text-align: left;
+  color: #fff;
+}
 .lr-flow .lr-identity h1 {
-  font-size: clamp(26px, 3.3cqw, 32px);
+  font-size: clamp(26px, 2.32cqw, 36px);
   line-height: 1.16;
   font-weight: 650;
   letter-spacing: -0.025em;
-  color: var(--profile-blue);
+  color: inherit;
   text-wrap: balance;
 }
 .lr-flow .lr-post {
   font-size: 1.14em;
   line-height: 1.4;
-  font-weight: 600;
-  margin-top: 0.4em;
+  font-weight: 550;
+  margin-top: 0.32em;
   text-wrap: balance;
 }
 .lr-flow .lr-school {
   margin-top: 0.18em;
-  line-height: 1.52;
+  color: #f4faff;
+  line-height: 1.45;
   text-wrap: pretty;
 }
 .lr-flow .lr-text p {
@@ -91,7 +108,7 @@
 .lr-flow .lr-intro {
   display: contents;
 }
-.lr-flow :is(.lr-identity, .lr-text) {
+.lr-flow .lr-text {
   grid-column: 1;
 }
 .lr-flow .lr-fan {
@@ -145,27 +162,34 @@
   }
   .lr-flow .lr-fan {
     grid-row: 1;
-    width: 96%;
-    margin: 0;
+    width: min(23cqw, 110px);
+    margin: 0 0 var(--espace);
     justify-self: end;
     align-self: center;
   }
   .lr-flow .lr-image {
     position: relative;
     aspect-ratio: 9/10;
+    box-shadow: 0 0 0 3px #fff;
     border-radius: 50% / 45% 45% 53% 53%;
   }
   .lr-flow .lr-identity {
     align-self: center;
+    width: 65cqw;
+    padding-block: 13px;
+  }
+  .lr-flow .lr-identity h1 {
+    font-size: clamp(18.5px, 5vw, 27px);
+  }
+  .lr-flow .lr-post {
+    font-size: clamp(13px, 3.3vw, 16px);
   }
   .lr-flow .lr-school {
-    font-size: 0.94em;
+    font-size: clamp(12.5px, 3vw, 15px);
   }
   .lr-flow .lr-text {
     grid-column: 1/-1;
   }
-}
-@container profile (max-width:650px) {
   .lr-flow .lr-separator {
     display: none;
   }
@@ -174,15 +198,7 @@
   }
 }
 @container profile (max-width:600px) {
-  .lr-flow .lr-identity h1 {
-    font-size: clamp(19px, 5.75cqw, 26px);
-  }
-  .lr-flow .lr-post {
-    font-size: clamp(14px, 3.7cqw, 17px);
-  }
   .lr-flow .lr-school {
-    font-size: clamp(12.5px, 3.35cqw, 15px);
-    line-height: 1.45;
     text-wrap: balance;
   }
   .lr-flow .lr-image {
@@ -198,7 +214,7 @@
 @media (min-width: 960px) and (max-height: 850px) {
   .lr-flow .lr-inner {
     font-size: 16px;
-    padding-block: 34px;
+    padding-bottom: 34px;
     --prose-space: 0.65em;
   }
 }
@@ -206,74 +222,19 @@
   .lr-flow .lr-inner {
     font-size: 15.5px;
     line-height: 1.52;
-    padding-block: 26px;
-    --prose-space: 0.55em;
+    --prose-space: 0.51em;
   }
-}
-
-/* Le nom et le menu forment un seul en-tête, sur le modèle des rubriques. */
-#home .lr-inner {
-  isolation: isolate;
-  padding-top: 0;
-}
-#home .lr-inner::before {
-  content: '';
-  grid-column: 1/-1;
-  grid-row: 1;
-  z-index: -1;
-  width: 100cqw;
-  justify-self: center;
-  pointer-events: none;
-  background:
-    var(--home-wave) center/100% 100% no-repeat,
-    var(--section-blue);
-}
-#home .lr-identity {
-  grid-column: 1/-1;
-  grid-row: 1;
-  color: white;
-  text-align: center;
-  padding: clamp(13px, 1.8cqw, 26px) 0 clamp(54px, 5.4cqw, 76px);
-}
-#home .lr-identity h1 {
-  color: inherit;
-}
-#home .lr-identity,
-#home .lr-inner::before {
-  margin-bottom: clamp(12px, calc(34svh - 287px), 155px);
-}
-#home .lr-post {
-  margin-top: 0.32em;
-}
-#home .lr-school {
-  margin-top: 0.18em;
-  line-height: 1.45;
 }
 @media (min-width: 961px) and (max-height: 850px) {
-  #home .lr-identity {
-    padding-block: 14px 58px;
-  }
-  #home .lr-identity,
-  #home .lr-inner::before {
-    margin-bottom: 8px;
-  }
   #home .lr-inner {
     padding-bottom: 24px;
   }
 }
 @media (min-width: 1100px) and (max-height: 770px) {
-  #home .lr-identity {
-    padding-block: 11px 49px;
-  }
-  #home .lr-identity,
-  #home .lr-inner::before {
-    margin-bottom: 4px;
-  }
   #home .lr-inner {
     padding-bottom: 15px;
-    --prose-space: 0.51em;
   }
-  #home .lr-school {
+  .lr-flow .lr-school {
     line-height: 1.35;
   }
 }
@@ -281,36 +242,110 @@
   #home .lr-inner {
     --prose-space: clamp(0.72em, calc(3svh - 17px), 1.08em);
   }
-  #home .lr-identity {
-    padding-block: clamp(26px, calc(15svh - 119px), 61px) clamp(76px, calc(18svh - 98px), 135px);
-  }
 }
-@container profile (max-width:760px) {
-  #home .lr-identity {
-    grid-column: 1;
-    text-align: left;
-    padding: 16px 0 55px;
-  }
-  #home .lr-identity,
-  #home .lr-inner::before {
-    margin-bottom: 9px;
-  }
-  #home .lr-fan {
-    margin: 16px 0 64px;
-  }
-  #home .lr-image {
-    box-shadow: 0 0 0 3px #fff;
-  }
-}
-
 @media screen and (min-width: 961px) and (min-height: 851px) {
   #home .lr-inner {
     padding-bottom: clamp(22px, 2.4cqw, 38px);
   }
 }
 
+/* Le menu prend la couleur et la hauteur du bandeau uniquement sur Home. */
+#page-top {
+  --bleu-accueil: linear-gradient(110deg, #084679, #075895 56%, #07548e);
+}
+#page-top:has(> #home:not([hidden])) {
+  --nav-space: 64px;
+}
+#mainNav {
+  transition-property: background-color, box-shadow;
+}
+#page-top:has(> #home:not([hidden])) #mainNav {
+  padding-block: 8px;
+  background: var(--bleu-accueil);
+  box-shadow: inset 0 -1px #fff2;
+}
+@media (min-width: 768px) and (max-width: 941px) {
+  #page-top:has(> #home:not([hidden])) {
+    --nav-space: calc(40px + clamp(21px, 2.55vw, 24px));
+  }
+}
+@media (max-width: 767.98px) {
+  #page-top:has(> #home:not([hidden])) {
+    --nav-space: 60px;
+  }
+}
+@media (max-width: 760px) {
+  #page-top:has(> #home:not([hidden])) {
+    --nav-space: 54px;
+  }
+  #page-top:has(> #home:not([hidden])) #mainNav {
+    padding-block: 5px;
+  }
+}
+
+/* Rallye au départ de Habsheim. Un seul fond est chargé selon la largeur de l’écran.
+   Les opacités de la carte, des codes OACI et de l’avion sont définies dans les SVG. */
+#home .lr-inner {
+  --bandeau: clamp(196px, 15cqw, 238px);
+  --carte: url('../img/home/fond-extra.svg');
+  --largeur-fond: min(100cqw, calc(4.6 * var(--bandeau)));
+}
+#home .lr-inner::before,
+#home .lr-inner::after {
+  content: '';
+  grid-column: 1/-1;
+  grid-row: 1;
+  justify-self: center;
+  z-index: -1;
+  margin-bottom: var(--espace);
+  pointer-events: none;
+}
+#home .lr-inner::before {
+  width: 100cqw;
+  background: var(--bleu-accueil);
+}
+#home .lr-inner::after {
+  position: relative;
+  width: var(--largeur-fond);
+  left: min(300px, calc((100cqw - var(--largeur-fond)) / 2));
+  background: var(--carte) center bottom / cover no-repeat;
+  --fondu: linear-gradient(90deg, transparent, #000 18%, #000 90%, transparent);
+  -webkit-mask-image: var(--fondu);
+  mask-image: var(--fondu);
+}
+@media (min-width: 941px) and (max-width: 1170px) {
+  #home .lr-inner {
+    --carte: url('../img/home/fond-large.svg');
+    --largeur-fond: min(100cqw, calc(3.96 * var(--bandeau)));
+  }
+}
+@media (min-width: 761px) and (max-width: 961px) {
+  #home .lr-school {
+    font-size: 14px;
+  }
+}
+@media (min-width: 761px) and (max-width: 940px) {
+  #home .lr-inner {
+    --carte: url('../img/home/fond-moyen.svg');
+    --largeur-fond: calc(3.1 * var(--bandeau));
+  }
+}
+@media (max-width: 760px) {
+  #home .lr-inner {
+    --carte: url('../img/home/fond-compact.svg');
+    --bandeau: clamp(160px, 49cqw, 204px);
+    --largeur-fond: min(100cqw, calc(2.115 * var(--bandeau)));
+  }
+  #home .lr-inner::after {
+    left: 0;
+  }
+}
 @media print {
   #home {
     padding-top: 0;
+  }
+  #home .lr-inner::before,
+  #home .lr-inner::after {
+    print-color-adjust: exact;
   }
 }

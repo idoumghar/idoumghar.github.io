@@ -368,7 +368,6 @@ a:hover {
 
 /* Navigation et accueil partagent le dégradé des bandeaux de section. */
 #page-top {
-  --home-wave: url('../img/home-wave.svg');
   --profile-blue: #0964b0;
   --section-blue: linear-gradient(112deg, #084f8c, #086abd 69%, #0a77c6);
   --nav-space: 78px;
