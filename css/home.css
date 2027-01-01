@@ -123,11 +123,13 @@
     text-wrap: pretty;
   }
 }
-@container profile (max-width:970px) {
+/* Sur tablette, garder le visage entier quand la biographie s’allonge. */
+@container profile (760px < width <= 1024px) {
   .lr-flow .lr-inner {
-    width: 91%;
-    column-gap: 4.5%;
-    grid-template-columns: minmax(0, 1fr) 31%;
+    width: 94%;
+    column-gap: 3.5%;
+    grid-template-columns: minmax(0, 1fr) 33%;
+    line-height: 1.5;
   }
   .lr-flow .lr-image {
     border-radius: 50% / 30% 30% 35% 35%;
